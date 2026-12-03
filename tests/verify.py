@@ -1,4 +1,4 @@
-import hashlib,json,os,pathlib,subprocess,sys,urllib.request
+import hashlib,json,os,pathlib,subprocess,sys,urllib.request,urllib.parse
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 T=ROOT/'.test'; T.mkdir(exist_ok=True)
 os.environ['XDG_CONFIG_HOME']=str(T/'config')
@@ -46,7 +46,8 @@ elif sys.argv[1]=='offline':
     search=json.loads(p.stdout);check('actual stdio catalog search',search['ok'] and search['request_sent'] is False and 'instagram_search_profiles' in p.stdout)
     p=fish('socialmediascraper inspect tiktok_profile');check('actual stdio operation inspection',json.loads(p.stdout)['request_sent'] is False and 'tiktok_profile' in p.stdout)
     p=fish('socialmediascraper preview tiktok_profile \'{"handle":"例子🌱"}\'')
-    check('actual stdio Unicode request preview',json.loads(p.stdout)['request_sent'] is False and '例子🌱' in p.stdout)
+    preview=json.loads(p.stdout)
+    check('actual stdio Unicode request preview',preview['request_sent'] is False and urllib.parse.parse_qs(urllib.parse.urlparse(preview['url']).query).get('handle')==['例子🌱'])
     fish('socialmediascraper inspect not_a_real_operation',False);check('unknown operation rejected',True)
     p=fish('complete -C "socialmediascraper inspect "')
     ids=[x.split('\t')[0] for x in p.stdout.splitlines()]
