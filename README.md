@@ -13,7 +13,7 @@ socialmediascraper setup
 
 Setup downloads a fixed dependency-complete 3,191,548-byte [MIT client bundle](https://github.com/shisan12323/proto-socialmediascraper-mcp/releases/tag/v0.1.1) from GitHub, verifies SHA256 `d3c9416421430b08efc1021b1fad5f8aa619a71c19704fde6d068b75203e9495`, validates all 13 original client files, the launcher/locks/smoke test and eight production dependencies with license texts. It never runs npm. The first valid command also performs setup if needed; completion never does. Downloads have a 60-second bound; archive operations have a 15-second SIGKILL bound.
 
-The cache defaults to `$XDG_CACHE_HOME/socialmediascraper-fish/0.1.1-linux-x64` or `~/.cache/socialmediascraper-fish/0.1.1-linux-x64`. Set `SOCIALMEDIASCRAPER_FISH_CACHE` to an empty, dedicated user-owned path to choose another. Existing unknown or modified content causes an error and is not overwritten.
+The cache defaults to `$XDG_CACHE_HOME/socialmediascraper-fish/0.1.1-linux-x64` or `~/.cache/socialmediascraper-fish/0.1.1-linux-x64`. Set `SOCIALMEDIASCRAPER_FISH_CACHE` to an empty, dedicated user-owned path to choose another. An unknown cache or a modified fixed client, launcher, lock, or dependency metadata causes an error and is not overwritten. After setup, dependency payload files are not individually rehashed; keep this user-owned cache private and trusted.
 
 ## Search → inspect → preview
 

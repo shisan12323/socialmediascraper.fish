@@ -55,7 +55,7 @@ function input(argv){
   if(command==='preview'&&args.length===2&&args[0]){
     let parameters;try{parameters=JSON.parse(args[1]);}catch{throw Error('preview parameters must be valid JSON');}
     if(!parameters||Array.isArray(parameters)||typeof parameters!=='object')throw Error('preview parameters must be a JSON object');
-    return {tool:'preview_request',args:{operation_id:args[0],parameters,idempotency_key:'fish-preview',request_count:1,max_total_usd:0}};
+    return {tool:'preview_request',args:{operation_id:args[0],parameters,idempotency_key:'fish-preview',request_count:1}};
   }
   throw Error('Usage: socialmediascraper setup | search QUERY [1..20] | inspect OPERATION | preview OPERATION JSON_OBJECT. Execution is not available.');
 }
