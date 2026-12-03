@@ -32,11 +32,11 @@ async function setup(){
     const archive=path.join(stage,'bundle.tar.gz');fs.writeFileSync(archive,bytes);
     const opts={encoding:'utf8',timeout:15000,killSignal:'SIGKILL',maxBuffer:4*1024*1024};
     const entries=execFileSync('tar',['-tzf',archive],opts).split('\n').filter(Boolean);
-    if(!entries.length||entries.some(x=>x.startsWith('/')||x.split('/').includes('..')))throw Error('Unsafe archive path');
+    if(!entries.length||entries.some(x=>x.startsWith('/')||x.split('/').includes('..')||!(x==='socialmediascraper-mcp'||x.startsWith('socialmediascraper-mcp/'))))throw Error('Unsafe archive path');
     const modes=execFileSync('tar',['-tvzf',archive],opts).split('\n').filter(Boolean);
     if(modes.some(x=>!['-','d'].includes(x[0])))throw Error('Archive links or special files are not supported');
     const dir=path.join(stage,'client');fs.mkdirSync(dir);
-    execFileSync('tar',['-xzf',archive,'--no-same-owner','--no-same-permissions','-C',dir],opts);
+    execFileSync('tar',['-xzf',archive,'--strip-components=1','--no-same-owner','--no-same-permissions','-C',dir],opts);
     verify(dir);
     // Never replace an existing directory, including one created concurrently.
     if(fs.existsSync(cache))throw Error('Cache appeared during setup; refusing to replace it');
