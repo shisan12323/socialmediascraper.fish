@@ -10,7 +10,7 @@ def check(name,condition):
     if not condition: raise AssertionError(name)
     checks.append(name)
 def fish(code,good=True):
-    p=subprocess.run(['fish','--no-config','-c',PREFIX+code],text=True,capture_output=True,timeout=120)
+    p=subprocess.run(['fish','-c',PREFIX+code],text=True,capture_output=True,timeout=120)
     if good and p.returncode: raise AssertionError(p.stderr)
     if not good and not p.returncode: raise AssertionError('Unexpected success: '+code)
     return p
